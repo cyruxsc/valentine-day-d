@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ESTILOS CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #5a3d5c;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            position: relative;
+            padding: 30px;
+        }
+        
+        .heart-decoration {
+            position: absolute;
+            color: #ff6b93;
+            font-size: 24px;
+            z-index: 1;
+            opacity: 0.7;
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .heart-1 { top: 20px; left: 30px; animation-delay: 0s; }
+        .heart-2 { top: 40px; right: 50px; animation-delay: 1s; }
+        .heart-3 { bottom: 60px; left: 40px; animation-delay: 2s; }
+        .heart-4 { bottom: 30px; right: 30px; animation-delay: 3s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            position: relative;
+            z-index: 2;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            color: #e84393;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #5a3d5c;
+            margin-bottom: 20px;
+        }
+        
+        .photo-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px 0;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .photo-frame {
+            width: 280px;
+            height: 280px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 10px solid #ffe0e6;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            background-color: #f8f8f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        #ourPhoto {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .photo-caption {
+            text-align: center;
+            font-style: italic;
+            color: #e84393;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .message-section {
+            text-align: center;
+            padding: 25px;
+            background-color: rgba(255, 224, 230, 0.5);
+            border-radius: 15px;
+            margin: 25px 0;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .message {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #5a3d5c;
+        }
+        
+        .response-section {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        h2 {
+            color: #e84393;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+        
+        .response-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 120px;
+        }
+        
+        .response-btn {
+            padding: 18px 40px;
+            font-size: 1.4rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            min-width: 180px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .yes-btn {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .yes-btn:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+        
+        .no-btn {
+            background-color: #f44336;
+            color: white;
+            position: relative;
+            transition: none !important;
+        }
+        
+        .no-btn:hover {
+            background-color: #e53935;
+        }
+        
+        .response-result {
+            margin-top: 40px;
+            padding: 25px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            display: none;
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .response-message {
+            font-size: 2.2rem;
+            color: #e84393;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .celebration {
+            font-size: 50px;
+            margin-bottom: 15px;
+            animation: bounce 1s infinite alternate;
+        }
+        
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-15px); }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .message {
+                font-size: 1.2rem;
+            }
+            
+            .photo-frame {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .response-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+                min-height: 200px;
+            }
+            
+            .response-btn {
+                width: 100%;
+                max-width: 250px;
+                padding: 16px 30px;
+            }
+            
+            .heart-decoration {
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .message {
+                font-size: 1.1rem;
+            }
+            
+            .photo-frame {
+                width: 220px;
+                height: 220px;
+            }
+            
+            .response-message {
+                font-size: 1.8rem;
+            }
+        }
+        
+        .no-btn-moved {
+            position: absolute !important;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: #e84393;
+            top: -10px;
+            z-index: 1;
+        }
+        
+        .heart-confetti {
+            position: absolute;
+            color: #ff6b93;
+            z-index: 1;
+            font-size: 20px;
+        }
+        
+        /* Estilos para la imagen de placeholder si no carga */
+        .photo-error {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+        }
+        
+        .photo-error i {
+            font-size: 60px;
+            color: #ffafbd;
+            margin-bottom: 15px;
+        }
+        
+        .photo-loading {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+        }
+        
+        .photo-loading i {
+            font-size: 60px;
+            color: #ffafbd;
+            margin-bottom: 15px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Decoraciones de corazón -->
+        <div class="heart-decoration heart-1"><i class="fas fa-heart"></i></div>
+        <div class="heart-decoration heart-2"><i class="fas fa-heart"></i></div>
+        <div class="heart-decoration heart-3"><i class="fas fa-heart"></i></div>
+        <div class="heart-decoration heart-4"><i class="fas fa-heart"></i></div>
+        
+        <header>
+            <h1>Will you be my Valentine?</h1>
+            <p class="subtitle">A special invitation just for you 💖</p>
+        </header>
+        
+        <section class="photo-section">
+            <h2>Our Special Memory</h2>
+            <div class="photo-frame">
+                <!-- 
+                    IMPORTANTE: Cambia "nuestra_foto.jpg" por el nombre exacto de tu foto
+                    Ejemplo: "nosotros.jpg", "foto_special.png", etc.
+                -->
+                <img id="ourPhoto" src="2bb0f06f-0402-4c0f-b65a-9e9f7c8c5bfe.jpg" alt="Nuestra foto especial" 
+                     onload="hideLoading()" 
+                     onerror="showError()">
+                
+                <!-- Estado de carga -->
+                <div class="photo-loading" id="photoLoading">
+                    <i class="fas fa-heartbeat"></i>
+                    <p>Loading our special photo...</p>
+                </div>
+                
+                <!-- Estado de error -->
+                <div class="photo-error" id="photoError" style="display: none;">
+                    <i class="fas fa-heart-broken"></i>
+                    <p>Our photo couldn't load</p>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">But our memory is still here in my heart 💕</p>
+                </div>
+            </div>
+            <p class="photo-caption">A memory I'll always cherish 💕</p>
+        </section>
+        
+        <section class="message-section">
+            <p class="message">
+                From the moment I met you, you've brought so much joy into my life. 
+                Your smile brightens my day, your laughter is my favorite sound, 
+                and your presence makes everything better. 
+                This Valentine's Day, I can't imagine spending it with anyone but you.
+            </p>
+            <p class="message">
+                So I have one very important question for you dashi...
+            </p>
+        </section>
+        
+        <section class="response-section">
+            <h2>Will you be my Valentine?</h2>
+            <div class="response-buttons">
+                <button class="response-btn yes-btn">YES! 💖</button>
+                <button class="response-btn no-btn" id="noBtn">No</button>
+            </div>
+            
+            <div class="response-result" id="responseResult">
+                <div class="celebration" id="celebrationEmoji">💖</div>
+                <div class="response-message" id="responseMessage"></div>
+                <p id="responseDetails"></p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // JAVASCRIPT
+        document.addEventListener('DOMContentLoaded', function() {
+            const ourPhoto = document.getElementById('ourPhoto');
+            const photoLoading = document.getElementById('photoLoading');
+            const photoError = document.getElementById('photoError');
+            const yesBtn = document.querySelector('.yes-btn');
+            const noBtn = document.getElementById('noBtn');
+            const responseResult = document.getElementById('responseResult');
+            const responseMessage = document.getElementById('responseMessage');
+            const responseDetails = document.getElementById('responseDetails');
+            const celebrationEmoji = document.getElementById('celebrationEmoji');
+            const responseButtons = document.querySelector('.response-buttons');
+            
+            let noBtnMoved = false;
+            
+            // Función para ocultar el estado de carga
+            function hideLoading() {
+                photoLoading.style.display = 'none';
+                photoError.style.display = 'none';
+                ourPhoto.style.display = 'block';
+            }
+            
+            // Función para mostrar error si la foto no carga
+            function showError() {
+                photoLoading.style.display = 'none';
+                photoError.style.display = 'block';
+                ourPhoto.style.display = 'none';
+            }
+            
+            // Verificar si la imagen ya está cargada
+            if (ourPhoto.complete) {
+                hideLoading();
+            }
+            
+            // Manejar la respuesta "SÍ"
+            yesBtn.addEventListener('click', function() {
+                responseMessage.textContent = "You made me the happiest person! 💕";
+                responseDetails.textContent = "I can't wait to celebrate Valentine's Day with you! This will be a special day I'll always remember.";
+                celebrationEmoji.innerHTML = "💖🎉🥳🎊💝";
+                responseResult.style.display = 'block';
+                responseResult.scrollIntoView({ behavior: 'smooth' });
+                createConfetti();
+                playCelebrationSound();
+            });
+            
+            // Manejar la respuesta "NO" (botón que se mueve)
+            noBtn.addEventListener('mouseover', function() {
+                if (!noBtnMoved) {
+                    const containerRect = responseButtons.getBoundingClientRect();
+                    const buttonRect = noBtn.getBoundingClientRect();
+                    
+                    const maxX = containerRect.width - buttonRect.width - 20;
+                    const maxY = containerRect.height - buttonRect.height - 20;
+                    
+                    if (maxX > 0 && maxY > 0) {
+                        const randomX = Math.floor(Math.random() * maxX);
+                        const randomY = Math.floor(Math.random() * maxY);
+                        
+                        noBtn.style.position = 'absolute';
+                        noBtn.style.left = randomX + 'px';
+                        noBtn.style.top = randomY + 'px';
+                        noBtn.classList.add('no-btn-moved');
+                        
+                        noBtnMoved = true;
+                        showTempMessage("Hey! Trying to escape? 😉", "fun");
+                    }
+                }
+            });
+            
+            noBtn.addEventListener('click', function() {
+                responseMessage.textContent = "You almost got away! 😉";
+                responseDetails.textContent = "But I know you'll change your mind. Take your time my choripan, I'll be waiting!";
+                celebrationEmoji.innerHTML = "😊💘";
+                responseResult.style.display = 'block';
+                responseResult.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            function showTempMessage(text, type) {
+                const messageDiv = document.createElement('div');
+                messageDiv.textContent = text;
+                messageDiv.style.position = 'fixed';
+                messageDiv.style.top = '20px';
+                messageDiv.style.right = '20px';
+                messageDiv.style.padding = '15px 20px';
+                messageDiv.style.borderRadius = '10px';
+                messageDiv.style.zIndex = '1000';
+                messageDiv.style.boxShadow = '0 5px 15px rgba(0,0,0,0.2)';
+                messageDiv.style.animation = 'fadeIn 0.5s, fadeOut 0.5s 2.5s forwards';
+                
+                if (type === 'success') {
+                    messageDiv.style.backgroundColor = '#4CAF50';
+                    messageDiv.style.color = 'white';
+                } else if (type === 'fun') {
+                    messageDiv.style.backgroundColor = '#FF9800';
+                    messageDiv.style.color = 'white';
+                } else {
+                    messageDiv.style.backgroundColor = '#e84393';
+                    messageDiv.style.color = 'white';
+                }
+                
+                if (!document.getElementById('temp-message-styles')) {
+                    const style = document.createElement('style');
+                    style.id = 'temp-message-styles';
+                    style.textContent = `
+                        @keyframes fadeOut {
+                            from { opacity: 1; }
+                            to { opacity: 0; transform: translateY(-20px); }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+                
+                document.body.appendChild(messageDiv);
+                
+                setTimeout(() => {
+                    if (messageDiv.parentNode) {
+                        messageDiv.parentNode.removeChild(messageDiv);
+                    }
+                }, 3000);
+            }
+            
+            function createConfetti() {
+                const confettiContainer = document.querySelector('.container');
+                const colors = ['#e84393', '#fd79a8', '#ffafbd', '#ffc3a0', '#a29bfe', '#74b9ff'];
+                const emojis = ['💖', '💕', '💘', '💝', '🎉', '🥳', '✨', '🎊'];
+                
+                for (let i = 0; i < 120; i++) {
+                    const isHeart = Math.random() > 0.5;
+                    const confetti = document.createElement('div');
+                    
+                    if (isHeart) {
+                        confetti.className = 'heart-confetti';
+                        confetti.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                        confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+                        confetti.style.fontSize = Math.random() * 25 + 15 + 'px';
+                    } else {
+                        confetti.className = 'confetti';
+                        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                        confetti.style.width = Math.random() * 15 + 10 + 'px';
+                        confetti.style.height = Math.random() * 15 + 10 + 'px';
+                    }
+                    
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-30px';
+                    
+                    const animationName = `fall-${i}`;
+                    const duration = Math.random() * 3 + 2;
+                    
+                    const keyframes = `
+                        @keyframes ${animationName} {
+                            0% { 
+                                transform: translateY(0) rotate(0deg); 
+                                opacity: 1; 
+                            }
+                            100% { 
+                                transform: translateY(${window.innerHeight}px) rotate(${Math.random() * 720}deg); 
+                                opacity: 0; 
+                            }
+                        }
+                    `;
+                    
+                    const style = document.createElement('style');
+                    style.textContent = keyframes;
+                    document.head.appendChild(style);
+                    
+                    confetti.style.animation = `${animationName} ${duration}s linear forwards`;
+                    
+                    confettiContainer.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        if (confetti.parentNode) {
+                            confetti.parentNode.removeChild(confetti);
+                        }
+                    }, duration * 1000);
+                }
+            }
+            
+            function playCelebrationSound() {
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime);
+                    oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1);
+                    oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2);
+                    
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                    
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.5);
+                } catch (e) {
+                    console.log("El sonido no pudo reproducirse:", e);
+                }
+            }
+            
+            function addFloatingHearts() {
+                const container = document.querySelector('.container');
+                
+                for (let i = 0; i < 8; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart-decoration';
+                    heart.innerHTML = '<i class="fas fa-heart"></i>';
+                    heart.style.color = i % 2 === 0 ? '#ff6b93' : '#fd79a8';
+                    heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 5 + 's';
+                    
+                    container.appendChild(heart);
+                }
+            }
+            
+            addFloatingHearts();
+            
+            setTimeout(() => {
+                showTempMessage("Welcome to your special Valentine's page! 💘", "info");
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
